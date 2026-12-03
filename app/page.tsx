@@ -3,28 +3,8 @@ import ContactForm from "./contact-form";
 import HeroFlower from "./hero-flower";
 import ScrollReveal from "./scroll-reveal";
 import SiteHeader from "./site-header";
+import TeamSection from "./team-section";
 import ToolMarquee from "./tool-marquee";
-
-const team = [
-  {
-    name: "Member 02",
-    role: "Team member",
-    image: "/portfolio/member-02.webp",
-    alt: "Portrait of Member 02",
-  },
-  {
-    name: "Member 03",
-    role: "Team member",
-    image: "/portfolio/member-05.webp",
-    alt: "Portrait of Member 03",
-  },
-  {
-    name: "Member 04",
-    role: "Team member",
-    image: "/portfolio/member-04.webp",
-    alt: "Portrait of Member 04",
-  },
-];
 
 const skillGroups = [
   {
@@ -257,34 +237,7 @@ export default function Home() {
           </div>
           <div className="heading-note"><span>Built together.</span><small>04 Members / One team</small></div>
         </div>
-        <div className="team-grid">
-          <article className="team-card team-card-lead">
-            <div className="lead-image">
-              <Image src="/portfolio/nathaniel.webp" alt="Nathaniel, lead developer" fill sizes="(max-width: 700px) 100vw, 360px" />
-              <span className="team-badge">Team lead</span>
-            </div>
-            <div className="team-card-copy">
-              <p className="eyebrow">Profile / 01</p>
-              <h3>Nathaniel</h3>
-              <p className="team-role">Lead Developer</p>
-              <p>Full-stack development — connecting thoughtful experiences with reliable tools, APIs and databases.</p>
-            </div>
-          </article>
-          {team.map((member, index) => (
-            <article className="team-card team-card-member" key={member.name}>
-              <div className="member-image">
-                <Image src={member.image} alt={member.alt} fill sizes="(max-width: 700px) 38vw, 180px" />
-              </div>
-              <div className="team-card-copy">
-                <p className="eyebrow">Profile / 0{index + 2}</p>
-                <h3>{member.name}</h3>
-                <p className="team-role">{member.role}</p>
-                <p>Name, role and bio to be added.</p>
-                <span className="micro-note">Update profile</span>
-              </div>
-            </article>
-          ))}
-        </div>
+        <TeamSection />
         <div className="section-footnote"><span>Different strengths. Shared standards.</span><span>The team / 04</span></div>
       </section>
 
