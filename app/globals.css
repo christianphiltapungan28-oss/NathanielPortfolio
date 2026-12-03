@@ -2417,6 +2417,116 @@ img {
   }
 }
 
+.hero-flower {
+  isolation: isolate;
+  pointer-events: auto;
+  cursor: default;
+}
+
+.hero-flower-image {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.hero-flower-left .hero-flower-image {
+  animation: lily-float-left 9s ease-in-out infinite;
+}
+
+.hero-flower-right .hero-flower-image {
+  animation: lily-float-right 11s ease-in-out -4.5s infinite;
+}
+
+.hero-flower-ripple {
+  position: absolute;
+  z-index: 0;
+  top: 76%;
+  left: 50%;
+  width: 58%;
+  height: 20%;
+  border: 1px solid rgba(201, 77, 55, 0.42);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.55);
+}
+
+.hero-flower-ripple-one {
+  --ripple-delay: 0ms;
+  --ripple-opacity: 0.48;
+}
+
+.hero-flower-ripple-two {
+  --ripple-delay: 580ms;
+  --ripple-opacity: 0.36;
+  width: 72%;
+  height: 24%;
+  border-color: rgba(227, 90, 61, 0.34);
+}
+
+.hero-flower-ripple-three {
+  --ripple-delay: 1160ms;
+  --ripple-opacity: 0.26;
+  width: 86%;
+  height: 28%;
+  border-color: rgba(201, 77, 55, 0.3);
+}
+
+@keyframes lily-float-left {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-1deg);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0) rotate(1.5deg);
+  }
+}
+
+@keyframes lily-float-right {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(1.2deg);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0) rotate(-1.6deg);
+  }
+}
+
+@keyframes lily-water-ripple {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.55);
+  }
+  14% {
+    opacity: var(--ripple-opacity);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.45);
+  }
+}
+
+.hero-flower.has-touch-ripple .hero-flower-ripple {
+  animation: lily-water-ripple 2.6s ease-out var(--ripple-delay) 1 both;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hero-flower:hover .hero-flower-ripple {
+    animation: lily-water-ripple 2.6s ease-out var(--ripple-delay) infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .hero-flower .hero-flower-image,
+  .hero .hero-flower .hero-flower-ripple {
+    animation: none;
+  }
+}
+
 .tool-marquee {
   padding-block: 12px 18px;
   border-block: 1px solid rgba(235, 208, 192, 0.1);

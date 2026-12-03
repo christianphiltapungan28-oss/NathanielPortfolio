@@ -1,5 +1,6 @@
 import Image from "next/image";
 import ContactForm from "./contact-form";
+import HeroFlower from "./hero-flower";
 import ScrollReveal from "./scroll-reveal";
 import SiteHeader from "./site-header";
 import ToolMarquee from "./tool-marquee";
@@ -178,22 +179,8 @@ export default function Home() {
       <SiteHeader />
 
       <section className="hero section-shell" id="home" aria-labelledby="hero-title">
-        <Image
-          className="hero-flower hero-flower-left"
-          src="/portfolio/flower.webp"
-          alt=""
-          width={220}
-          height={390}
-          loading="eager"
-        />
-        <Image
-          className="hero-flower hero-flower-right"
-          src="/portfolio/flower.webp"
-          alt=""
-          width={220}
-          height={390}
-          loading="eager"
-        />
+        <HeroFlower side="left" />
+        <HeroFlower side="right" />
         <div className="hero-inner">
           <h1 className="hero-title" id="hero-title">NATHANIEL</h1>
           <div className="hero-left-copy">
