@@ -20,6 +20,14 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Contact form
+
+The contact form opens the visitor's default email app. Set `NEXT_PUBLIC_CONTACT_EMAIL` in `.env.local` to the inbox that should receive messages:
+
+```env
+NEXT_PUBLIC_CONTACT_EMAIL=you@example.com
+```
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
