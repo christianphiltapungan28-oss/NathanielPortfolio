@@ -2,6 +2,7 @@ import Image from "next/image";
 import ContactForm from "./contact-form";
 import ScrollReveal from "./scroll-reveal";
 import SiteHeader from "./site-header";
+import ToolMarquee from "./tool-marquee";
 
 const team = [
   {
@@ -234,6 +235,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <ToolMarquee />
 
       <section className="about section-shell content-section" id="about">
         <div className="about-copy">
