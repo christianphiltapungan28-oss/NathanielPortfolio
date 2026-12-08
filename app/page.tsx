@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { io } from "next/cache";
+import { Suspense } from "react";
 import ContactForm from "./contact-form";
 import HeroFlower from "./hero-flower";
 import ScrollReveal from "./scroll-reveal";
@@ -42,11 +44,10 @@ const skillGroups = [
   },
 ];
 
-// TODO: replace these with your real profile links.
 const socials = [
   { label: "Email", href: "#contact", icon: "mail" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/", icon: "linkedin" },
-  { label: "GitHub", href: "https://github.com/", icon: "github" },
+  { label: "Facebook", href: "https://www.facebook.com/share/1CatxrEUeU/?mibextid=wwXIfr", icon: "facebook" },
+  { label: "GitHub", href: "https://github.com/nathanieldatas-afk", icon: "github" },
 ] as const;
 
 function SocialIcon({ name }: { name: (typeof socials)[number]["icon"] }) {
@@ -57,10 +58,10 @@ function SocialIcon({ name }: { name: (typeof socials)[number]["icon"] }) {
       </svg>
     );
   }
-  if (name === "linkedin") {
+  if (name === "facebook") {
     return (
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm2.4 7.2V18h2.5v-7.8H6.4zm1.25-3.9a1.45 1.45 0 1 0 0 2.9 1.45 1.45 0 0 0 0-2.9zM10.7 10.2V18h2.4v-4.1c0-1.1.5-1.8 1.4-1.8s1.2.6 1.2 1.7V18h2.4v-4.6c0-2.1-1.1-3.4-2.9-3.4-1 0-1.8.5-2.2 1.2v-1h-2.3z" />
+        <path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.2h2.8V21h3.4z" />
       </svg>
     );
   }
@@ -87,60 +88,21 @@ function ChevronIcon() {
   );
 }
 
-function ProjectPreview({ kind }: { kind: "commerce" | "workspace" | "portfolio" }) {
-  if (kind === "commerce") {
-    return (
-      <div className="project-preview store-preview" aria-hidden="true">
-        <div className="preview-toolbar">
-          <span>ATELIER</span>
-          <span>SHOP&nbsp;&nbsp; ABOUT&nbsp;&nbsp; BAG (0)</span>
-        </div>
-        <div className="store-copy">
-          <span>OBJECTS FOR</span>
-          <strong>everyday living.</strong>
-          <i>Thoughtfully made, meant to stay.</i>
-          <span className="preview-button">EXPLORE THE COLLECTION</span>
-        </div>
-        <div className="store-products">
-          <span />
-          <span />
-          <span />
-        </div>
-      </div>
-    );
-  }
+async function CurrentYear() {
+  await io();
+  return new Date().getFullYear();
+}
 
-  if (kind === "workspace") {
-    return (
-      <div className="project-preview workspace-preview" aria-hidden="true">
-        <div className="workspace-sidebar">
-          <span>◈ focus</span>
-          <i>Overview</i>
-          <i>My projects</i>
-          <i>Settings</i>
-        </div>
-        <div className="workspace-content">
-          <span>MONDAY, MAY 20</span>
-          <strong>Your next big thing.</strong>
-          <i>A little progress adds up.</i>
-          <div className="workspace-columns">
-            <span />
-            <span />
-            <span />
-          </div>
-        </div>
-      </div>
-    );
-  }
-
+function ProjectPreview({ src, alt }: { src: string; alt: string }) {
   return (
-    <div className="project-preview portfolio-preview" aria-hidden="true">
-      <div className="portfolio-copy">
-        <span>FORM / 2025</span>
-        <strong>DESIGNED<br />TO STAND OUT.</strong>
-        <i>Independent by design.</i>
-      </div>
-      <div className="portfolio-monogram">F</div>
+    <div className="project-preview">
+      <Image
+        className="project-preview-image"
+        src={src}
+        alt={alt}
+        fill
+        sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 33vw"
+      />
     </div>
   );
 }
@@ -162,7 +124,7 @@ export default function Home() {
         <HeroFlower side="left" />
         <HeroFlower side="right" />
         <div className="hero-inner">
-          <h1 className="hero-title" id="hero-title">NATHANIEL</h1>
+          <h1 className="hero-title" id="hero-title">BEYOND THE CODE</h1>
           <div className="hero-left-copy">
             <p className="hero-tagline">Building ideas into<br />digital reality</p>
             <a className="button button-outline" href="#projects">
@@ -171,8 +133,8 @@ export default function Home() {
           </div>
           <div className="hero-portrait">
             <Image
-              src="/portfolio/nathaniel.webp"
-              alt="Nathaniel, designer and developer"
+              src="/portfolio/team-photo.png"
+              alt="Nathaniel standing with his teammates"
               fill
               loading="eager"
               sizes="(max-width: 700px) 72vw, 440px"
@@ -278,25 +240,34 @@ export default function Home() {
         </div>
         <div className="project-grid">
           <article className="project-card">
-            <ProjectPreview kind="commerce" />
-            <p className="eyebrow">01 / E-commerce experience</p>
-            <h3>Commerce studio</h3>
-            <p>A refined storefront with effortless browsing and a considered checkout.</p>
-            <div className="project-meta"><span>React</span><span>Next.js</span><span>SQL</span></div>
+            <ProjectPreview
+              src="/portfolio/projects/zip-pro-ai-companion.png"
+              alt="Z1P.Pro mobile AI companion app with a guided assistant and personal dashboard"
+            />
+            <p className="eyebrow">01 / AI life companion</p>
+            <h3>Z1P.Pro</h3>
+            <p>A mobile AI companion that helps people think through everyday questions and find a clear next step.</p>
+            <div className="project-meta"><span>AI companion</span><span>Mobile UX</span><span>Guided reflection</span></div>
           </article>
           <article className="project-card">
-            <ProjectPreview kind="workspace" />
-            <p className="eyebrow">02 / Productivity platform</p>
-            <h3>Focus workspace</h3>
-            <p>A focused workspace that brings tasks, projects and people together.</p>
-            <div className="project-meta"><span>React</span><span>REST API</span><span>CSS</span></div>
+            <ProjectPreview
+              src="/portfolio/projects/flow-smart-life-clarity.png"
+              alt="Flow Smart life clarity dashboard showing scores across personal priorities"
+            />
+            <p className="eyebrow">02 / Life clarity platform</p>
+            <h3>Flow Smart</h3>
+            <p>An AI-powered platform that helps people see priorities across purpose, finances, health, family, and personal growth.</p>
+            <div className="project-meta"><span>AI platform</span><span>Life planning</span><span>Well-being</span></div>
           </article>
           <article className="project-card">
-            <ProjectPreview kind="portfolio" />
-            <p className="eyebrow">03 / Creative portfolio</p>
-            <h3>Forma portfolio</h3>
-            <p>An editorial home for creative work, built to shine on every screen.</p>
-            <div className="project-meta"><span>Figma</span><span>JavaScript</span><span>CSS</span></div>
+            <ProjectPreview
+              src="/portfolio/projects/nathaniel-portfolio.png"
+              alt="Nathaniel portfolio website showing its dark editorial hero and navigation"
+            />
+            <p className="eyebrow">03 / Developer portfolio</p>
+            <h3>Nathaniel Portfolio</h3>
+            <p>A responsive portfolio presenting the team, skills, selected projects, and ways to get in touch.</p>
+            <div className="project-meta"><span>Next.js</span><span>React</span><span>Responsive design</span></div>
           </article>
         </div>
         <div className="section-footnote"><span>Thoughtful design. Purposeful development.</span><span>Making projects matter.</span></div>
@@ -332,7 +303,7 @@ export default function Home() {
           <ContactForm />
         </div>
         <footer className="site-footer">
-          <span>© {new Date().getFullYear()} Nathaniel / Design &amp; development</span>
+          <span>© <Suspense fallback={null}><CurrentYear /></Suspense> Nathaniel / Design &amp; development</span>
           <a href="#home">Back to top <ArrowIcon /></a>
         </footer>
       </section>

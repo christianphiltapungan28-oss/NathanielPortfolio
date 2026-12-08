@@ -273,25 +273,26 @@ img {
   margin: 0;
   color: var(--accent);
   font-family: var(--font-display), Impact, "Arial Narrow", sans-serif;
-  font-size: 27.5cqw;
+  font-size: clamp(72px, 16cqw, 230px);
   font-weight: 400;
   letter-spacing: 0.005em;
   line-height: 0.82;
   text-align: center;
+  white-space: nowrap;
 }
 
 .hero-portrait {
   position: absolute;
   z-index: 3;
-  bottom: -13%;
+  bottom: -24%;
   left: 50%;
-  width: 33cqw;
+  width: 40cqw;
   aspect-ratio: 456 / 547;
   transform: translateX(-50%);
 }
 
 .hero-portrait img {
-  object-fit: contain;
+  object-fit: cover;
   object-position: center bottom;
 }
 
@@ -307,7 +308,7 @@ img {
 .hero-left-copy {
   top: 56%;
   left: 5.8%;
-  width: 30cqw;
+  width: 23cqw;
 }
 
 .eyebrow {
@@ -361,8 +362,8 @@ img {
 
 .hero-right-copy {
   top: 56%;
-  left: 63%;
-  width: 31%;
+  left: 70%;
+  width: 25%;
   color: #d3c6c0;
   font-size: clamp(13px, 1.4cqw, 20px);
   line-height: 1.6;
@@ -386,7 +387,7 @@ img {
 
 .hero-signature {
   z-index: 2;
-  top: 28%;
+  top: 20%;
   left: 50%;
   display: flex;
   align-items: baseline;
@@ -408,15 +409,15 @@ img {
 
 .hero-stats {
   top: 82%;
-  left: 5.8%;
+  left: 3%;
   display: flex;
 }
 
 .hero-stats div {
   display: flex;
-  min-width: 8.6cqw;
+  min-width: 6.8cqw;
   flex-direction: column;
-  padding: 0 1.8cqw;
+  padding: 0 1cqw;
   border-left: 1px solid var(--line);
 }
 
@@ -440,7 +441,7 @@ img {
 
 .hero-social {
   top: 83%;
-  left: 69.5%;
+  left: 75%;
   display: flex;
   align-items: center;
   gap: 1.6cqw;
@@ -612,7 +613,11 @@ img {
 }
 
 .team {
+  width: 100%;
+  min-height: min(max(calc(100svh - 84px), 420px), 900px);
+  padding-inline: max(32px, calc((100% - 1280px) / 2));
   padding-top: 64px;
+  background: radial-gradient(ellipse at 50% 62%, rgba(120, 24, 32, 0.45), transparent 52%);
 }
 
 .section-heading {
@@ -874,11 +879,16 @@ img {
 .project-preview {
   position: relative;
   display: flex;
-  height: clamp(170px, 20vw, 260px);
+  min-height: 160px;
+  aspect-ratio: 2 / 1;
   overflow: hidden;
   margin-bottom: 17px;
   border: 1px solid rgba(235, 208, 192, 0.12);
   border-radius: 4px;
+}
+
+.project-preview-image {
+  object-fit: cover;
 }
 
 .store-preview {
@@ -1335,6 +1345,7 @@ img {
 
   .site-header.is-open .site-nav {
     display: flex;
+    animation: menu-reveal 260ms var(--hover-ease) both;
   }
 
   .site-nav a {
@@ -1437,7 +1448,7 @@ img {
   }
 
   .hero-inner {
-    --title-size: clamp(40px, 23.5vw, 230px);
+    --title-size: clamp(32px, 13vw, 117px);
   }
 
   .hero-title {
@@ -1456,20 +1467,20 @@ img {
     bottom: auto;
     left: auto;
     order: 1;
-    width: min(78vw, 340px);
+    width: min(88vw, 420px);
     height: auto;
     min-height: 0;
     aspect-ratio: 456 / 547;
-    margin: calc(var(--title-size) * -0.12) auto 0;
+    margin: calc(var(--title-size) * 0.22) auto 0;
     transform: none;
   }
 
   .hero-signature {
     z-index: 2;
-    top: calc(40px + var(--title-size) * 0.42);
+    top: calc(40px + var(--title-size) * 0.5);
     right: auto;
     left: 50%;
-    font-size: calc(var(--title-size) * 0.5);
+    font-size: calc(var(--title-size) * 0.85);
     transform: translateX(-50%);
   }
 
@@ -1479,10 +1490,6 @@ img {
   .hero-social {
     position: static;
     width: 100%;
-  }
-
-  .hero-signature {
-    z-index: 2;
   }
 
   .hero-left-copy {
@@ -1706,7 +1713,7 @@ img {
   }
 
   .project-preview {
-    height: 220px;
+    min-height: 0;
   }
 
   .store-copy strong {
@@ -2050,10 +2057,10 @@ img {
 /* Scroll reveal */
 .reveal {
   opacity: 0;
-  translate: 0 var(--reveal-y, 32px);
+  translate: 0 26px;
   transition:
-    opacity 700ms ease var(--reveal-delay, 0ms),
-    translate 800ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms);
+    opacity 620ms ease var(--reveal-delay, 0ms),
+    translate 680ms var(--hover-ease) var(--reveal-delay, 0ms);
 }
 
 .reveal.in-view {
@@ -2065,8 +2072,8 @@ img {
    Defined after .reveal so the scroll-in transition and the hover
    transition are combined instead of one overriding the other. */
 :root {
-  --hover-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
-  --hover-time: 600ms;
+  --hover-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --hover-time: 360ms;
 }
 
 .team-card,
@@ -2087,8 +2094,8 @@ img {
 .contact-form.reveal,
 .project-card.reveal {
   transition:
-    opacity 700ms ease var(--reveal-delay, 0ms),
-    translate 800ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms),
+    opacity 620ms ease var(--reveal-delay, 0ms),
+    translate 680ms var(--hover-ease) var(--reveal-delay, 0ms),
     border-color var(--hover-time) var(--hover-ease),
     box-shadow var(--hover-time) var(--hover-ease),
     background-color var(--hover-time) var(--hover-ease),
@@ -2213,30 +2220,41 @@ img {
   }
 }
 
+@keyframes menu-reveal {
+  from {
+    opacity: 0;
+    translate: 0 -8px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
 .hero-title {
-  animation: hero-drop 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: hero-drop 780ms var(--hover-ease) both;
 }
 
 .hero-portrait {
-  animation: hero-rise 1000ms cubic-bezier(0.2, 0.7, 0.2, 1) 150ms both;
+  animation: hero-rise 900ms var(--hover-ease) 100ms both;
 }
 
 .hero-signature {
-  animation: hero-rise 900ms cubic-bezier(0.2, 0.7, 0.2, 1) 450ms both;
+  animation: hero-rise 820ms var(--hover-ease) 260ms both;
 }
 
 .hero-left-copy,
 .hero-right-copy {
-  animation: hero-rise 800ms cubic-bezier(0.2, 0.7, 0.2, 1) 600ms both;
+  animation: hero-rise 700ms var(--hover-ease) 380ms both;
 }
 
 .hero-stats,
 .hero-social {
-  animation: hero-rise 800ms cubic-bezier(0.2, 0.7, 0.2, 1) 750ms both;
+  animation: hero-rise 680ms var(--hover-ease) 500ms both;
 }
 
 .hero-flower {
-  animation: hero-fade 1200ms ease 500ms both;
+  animation: hero-fade 1000ms ease 250ms both;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2253,7 +2271,8 @@ img {
   .hero-right-copy,
   .hero-stats,
   .hero-social,
-  .hero-flower {
+  .hero-flower,
+  .site-header.is-open .site-nav {
     animation: none;
   }
 }
@@ -2267,6 +2286,8 @@ img {
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 
   .button:hover,
@@ -2398,6 +2419,12 @@ img {
 @media (max-width: 620px) {
   .team .team-grid {
     grid-template-columns: 1fr;
+  }
+
+  .team {
+    width: 100%;
+    margin-inline: 0;
+    padding-inline: 20px;
   }
 
   .team .team-card .team-card-copy {
@@ -2551,7 +2578,10 @@ img {
   cursor: pointer;
   text-align: left;
   transform: translateY(0);
-  transition: border-color 240ms ease, box-shadow 240ms ease, transform 240ms ease;
+  transition:
+    border-color var(--hover-time) var(--hover-ease),
+    box-shadow var(--hover-time) var(--hover-ease),
+    transform var(--hover-time) var(--hover-ease);
 }
 
 .team-profile-card:nth-child(2) {
@@ -2584,7 +2614,7 @@ img {
 .team-profile-card-image {
   object-fit: contain;
   object-position: center bottom;
-  transition: transform 450ms ease;
+  transition: transform 400ms var(--hover-ease);
 }
 
 .team-profile-card:hover .team-profile-card-image,
@@ -2608,7 +2638,7 @@ img {
   line-height: 1.2;
   opacity: 0;
   transform: translateY(8px);
-  transition: opacity 220ms ease, transform 220ms ease;
+  transition: opacity 260ms ease, transform 260ms var(--hover-ease);
   backdrop-filter: blur(8px);
 }
 
@@ -2632,9 +2662,17 @@ img {
   color: #eee4df;
 }
 
+.team-profile-dialog[open] {
+  animation: profile-dialog-enter 360ms var(--hover-ease) both;
+}
+
 .team-profile-dialog::backdrop {
   background: rgba(10, 7, 8, 0.78);
   backdrop-filter: blur(5px);
+}
+
+.team-profile-dialog[open]::backdrop {
+  animation: profile-backdrop-enter 260ms ease both;
 }
 
 .team-profile-layout {
@@ -2783,6 +2821,26 @@ img {
   }
 }
 
+@keyframes profile-dialog-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes profile-backdrop-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 @media (max-width: 1100px) {
   .team .team-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2905,6 +2963,11 @@ img {
   }
 
   .team-profile-portrait {
+    animation: none;
+  }
+
+  .team-profile-dialog[open],
+  .team-profile-dialog[open]::backdrop {
     animation: none;
   }
 }

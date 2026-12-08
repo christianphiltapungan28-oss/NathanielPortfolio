@@ -36,17 +36,11 @@ export default function ScrollReveal() {
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
+          if (!entry.isIntersecting || entry.intersectionRatio < 0.12) continue;
+
           const el = entry.target as HTMLElement;
-          if (entry.isIntersecting && entry.intersectionRatio >= 0.12) {
-            el.classList.add("in-view");
-          } else if (!entry.isIntersecting) {
-            // Reset once fully out of view so it animates again on return.
-            // Offscreen above -> will slide down in when scrolling up;
-            // offscreen below -> slides up in when scrolling down.
-            const above = entry.boundingClientRect.top < 0;
-            el.style.setProperty("--reveal-y", above ? "-32px" : "32px");
-            el.classList.remove("in-view");
-          }
+          el.classList.add("in-view");
+          observer.unobserve(el);
         }
       },
       { threshold: [0, 0.12] },
@@ -59,7 +53,6 @@ export default function ScrollReveal() {
       elements.forEach((el) => {
         el.classList.remove("reveal", "in-view");
         el.style.removeProperty("--reveal-delay");
-        el.style.removeProperty("--reveal-y");
       });
     };
   }, []);
