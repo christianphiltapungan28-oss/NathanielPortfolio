@@ -284,15 +284,15 @@ img {
 .hero-portrait {
   position: absolute;
   z-index: 3;
-  bottom: -24%;
+  bottom: 0;
   left: 50%;
-  width: 40cqw;
-  aspect-ratio: 456 / 547;
+  width: 46cqw;
+  aspect-ratio: 1402 / 1122;
   transform: translateX(-50%);
 }
 
 .hero-portrait img {
-  object-fit: cover;
+  object-fit: contain;
   object-position: center bottom;
 }
 
@@ -1467,10 +1467,10 @@ img {
     bottom: auto;
     left: auto;
     order: 1;
-    width: min(88vw, 420px);
+    width: min(94vw, 500px);
     height: auto;
     min-height: 0;
-    aspect-ratio: 456 / 547;
+    aspect-ratio: 1402 / 1122;
     margin: calc(var(--title-size) * 0.22) auto 0;
     transform: none;
   }

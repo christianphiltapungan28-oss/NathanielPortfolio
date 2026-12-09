@@ -133,8 +133,8 @@ export default function Home() {
           </div>
           <div className="hero-portrait">
             <Image
-              src="/portfolio/team-photo.png"
-              alt="Nathaniel standing with his teammates"
+              src="/portfolio/team-photo-formal.png"
+              alt="The four team members in formal attire"
               fill
               loading="eager"
               sizes="(max-width: 700px) 72vw, 440px"
