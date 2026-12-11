@@ -64,9 +64,6 @@ export default function SiteHeader() {
           height={34}
           priority
         />
-        <span className="brand-name">
-          NATHANIEL<span> / DESIGN &amp; DEVELOPMENT</span>
-        </span>
       </a>
       <nav className="site-nav" id="site-nav" aria-label="Main navigation">
         {navigation.map(([label, href]) => (
